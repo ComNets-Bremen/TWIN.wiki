@@ -2,7 +2,9 @@
 
 __TWIN node__ is a current ongoing project at the [Sustainable Communication Networks](http://comnets.uni-bremen.de/start/) at the __Universität Bremen, Germany__
 
-### People
+Contact Us at cn.dev@comnets.uni-bremen.de
+
+### Queries Regarding TWIN
 
 * __Jens Dede__ (jd@comnets.uni-bremen.de)
 

@@ -56,7 +56,7 @@ __P__<sub>tx</sub> = __20 dBm__ and __0 dBm__ of the LogiLink USB WLAN Adapter
 Current : ~ __0.09 A__ to __0.1 A__
 Voltage : __5.04 V__
 
-[[images/setup.jpg]]
+[[images/setup1.jpg]]
 
 
 ## Sensor Nodes

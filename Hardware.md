@@ -1,3 +1,5 @@
 ## Raspberry Pi-2 Model B
 
-![Raspberry Pi-2](https://raw.github.com/ComNets-Bremen/TWIN/wiki/images/RPI2.jpg)
+Currently we are using [Raspberry Pi-2 Model B](https://www.raspberrypi.org/products/raspberry-pi-2-model-b/)
+
+[[images/RPI2.jpg]]

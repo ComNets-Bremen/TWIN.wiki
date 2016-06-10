@@ -1,6 +1,8 @@
 ## Raspberry Pi - 2 Model B
 
-For Management in terms of Processes and Power, we are currently using __Raspberry Pi - 2 Model B__.
+For Management in terms of Processes and Power, we are using __Raspberry Pi - 2 Model B__
+
+[[TWIN.wiki/images/RPI2.jpg]]
 
 ### Features
 

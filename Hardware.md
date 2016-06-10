@@ -61,12 +61,19 @@ Voltage : __5.04 V__
 
 ## Sensor Nodes
 
-We will be conducting our tests presently with [Zolertia Z1](http://zolertia.io/product/hardware/z1-platform) which function with various Operating Systems such as __Contiki-OS__ and __RIOT-OS__ (add pic)
+We will be conducting our tests presently with [Zolertia Z1](http://zolertia.io/product/hardware/z1-platform) which function with various Operating Systems such as __Contiki-OS__ and __RIOT-OS__
+
+[[images/Z1.jpg]]
 
 
 ## USB-Switch (Isolation Board)
 
-We have designed an Isolation Board for control the Power Supply to the above mentioned Sensor Nodes. The [Schematics](https://github.com/ComNets-Bremen/TWIN/tree/master/PCB-Layouts/USB-Switch) (add pic)
+We have designed an Isolation Board for control the Power Supply to the above mentioned Sensor Nodes. The [Schematics](https://github.com/ComNets-Bremen/TWIN/tree/master/PCB-Layouts/USB-Switch)
 
+[[images/USBSwitch.jpg]]
 
+# TWIN
 
+Here is how the complete __TWIN node__ looks like:
+
+[[images/finalSetup.jpg]]

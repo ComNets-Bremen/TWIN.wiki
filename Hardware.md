@@ -2,7 +2,9 @@
 
 For Management in terms of Processes and Power, we are using __Raspberry Pi - 2 Model B__
 
-[[TWIN.wiki/images/RPI2.jpg]]
+
+![Raspberry Pi 2](https://github.com/ComNets-Bremen/TWIN/raw/master/images/RPI2.jpg)
+
 
 ### Features
 

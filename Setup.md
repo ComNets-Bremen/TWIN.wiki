@@ -118,17 +118,28 @@ the file will show the following content:
 	ff02::2         ip6-allrouters
 
 	127.0.1.1      	raspberrypi
-
 	```
 change the name at next to the address `127.0.1.1` to something you want the Pi to be called. Be Creative! For instance:
 
-	127.0.1.1		millenialfalcon
+	`127.0.1.1		millenialfalcon`
 
-2. Use the same name to change the content of the file at `/etc/hostname`
+2. use the same name to change the content of the file at `/etc/hostname`:
 
+	```
 	echo 'millenialfalcon' > /etc/hostname
 
 	cat /etc/hostname # should give you the changed name
 	millenialfalcon
+	```
 
-3. 
+3. commit the changes using the following:
+
+	`/etc/init.d/hostname.sh`
+
+4. You can access your Pi using the mDNS suite called __Avahi-Daemon__ which uses the `.local` suffix to identify nodes using the mDNS Query
+
+	`apt-get install avahi-daemon`
+
+5. finally reboot your Pi and you should be reachable to it via the name you have given along with `ping6`
+
+	`ping6 -I wlan0 millenialfalcon.local` 

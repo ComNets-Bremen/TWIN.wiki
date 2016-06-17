@@ -1,4 +1,4 @@
-# Software Used on TWIN node
+# Tools Used on TWIN node
 
 1. SSH (Secure Shell)
 
@@ -116,5 +116,36 @@ In order to get the status of all GPIO Pins:
 	coap://[fe80::aabb:ccff:fedd:eeff%wlan0]> get /GPIO/*
 
 This will return the __JSON__ format of the complete GPIO pins status
+
+## Inotify-Tools
+[__Inotify-Tools__](https://github.com/rvoicilas/inotify-tools/wiki) is a tool used for monitoring changes in the filesystem. It is used on the TWIN particularly upload a file on to the __Zolertia-Z1__ when a new __.ihex(Intel HEX) file__ is placed inside a specified folder. We use this tool within a __bash__ script which furthermore triggers the __Z1-BootStrapLoader__ to upload the code on the sensor node. 
+
+The script is as follow:
+
+	# /bin/sh
+	# set working directory to /contiki-2.7/tools/z1/
+
+	burnProgram() {
+		echo "++++ Erasing the Mote"
+		cd /home/pi/contiki-2.7/tools/z1/
+		./z1-bsl-nopic --z1 -c /dev/ttyUSB0 -e && sleep 2
+		echo "++++ Programming the Mote"
+		./z1-bsl-nopic --z1 -c /dev/ttyUSB0 -I -p main.ihex && sleep 2
+		echo "++++ Resetting the Mote"
+		./z1-bsl-nopic --z1 -c /dev/ttyUSB0 -r
+		echo "MOTE Ready!"
+	}
+
+
+	while :
+	do
+		inotifywait -e create /home/pi/contiki-2.7/tools/z1/
+		echo "Burning the ihex file on Z1...."
+		burnProgram
+
+	done
+
+	exit 0
+
 
 

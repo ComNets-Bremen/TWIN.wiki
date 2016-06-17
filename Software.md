@@ -8,6 +8,8 @@
 
 4. SMCP
 
+5. Inotify-Tools
+
 ## SSH
 __SSH(Secure Shell)__ is used for remote login into the TWINs. By default [__OpenSSH__](www.openssh.com) will be available on the Raspberry Pis.
 
@@ -66,3 +68,53 @@ If `myScript.py` is a script which keeps running for a long time and if it needs
 		$ tmux kill-session -t nameOfSession
 
 In order to have more automated TWIN nodes it is suggested to use create a new session for a __bash__ script and place it in the `rc.local` file of the Pi. This automatically triggers the session on bootup.
+
+## WebIOPi
+The initial prototype of the TWIN used static IPv4 Addresses and __HTTP__ based webpage to control GPIO pins. These pins were controlled using [__WebIOPi__](http://webiopi.trouch.com/).
+
+The following steps sets up the WebIOPi on the Pi:
+
+	$ wget http://sourceforge.net/projects/webiopi/files/WebIOPi-0.7.1.tar.gz
+	$ tar xvzf WebIOPi-0.7.1.tar.gz
+
+There have been some compatibility issues for Raspberry Pi-2 Model B and hence a patch is used in order to solve the compatibility issue. The patch is available at [PatchForWebIOPi](https://github.com/doublebind/raspi). Follow the steps to use the patch:
+	
+	$ cd WebIOPi-0.7.1/
+	$ wget https://raw.githubusercontent.com/doublebind/raspi/master/webiopi-pi2bplus.patch
+	$ patch -p1 -i webiopi-pi2bplus.patch
+	$ sudo ./setup.sh
+
+This should install the WebIOPi. Since the Upgrade to IPv6 we do not use the IPv4 addresses and HTTP based webpage but on the contrary we use [__CoAP__](www.coap.technology) which is light-weight __RESTful API__
+
+In order to keep the standard __CoAP Port: 5683__ available go to `/etc/webiopi/config` and comment out all of the things related to __HTML__. This page will also help you decide which GPIO Pins would be used. In the end use:
+
+	update rc-d webiopi defaults
+
+## SMCP
+The GPIO pins can be controlled using the __RESTful API__ of __CoAP__ through WebIOPi. In order to control these pins we use [__SMCP__](https://github.com/darconeous/smcp) as a command-line tool. There is a [Documentation](http://webiopi.trouch.com/RESTAPI.html) of __REST API__ for the WebIOPi which can be used for the manipulation of GPIO.
+
+Example of getting information of the GPIO pins on the Pi via __SMCP__:
+
+	$ smcpctl coap://[fe80::aabb:ccff:fedd:eeff%wlan0]
+	Listening on port 61616.
+	coap://[fe80::aabb:ccff:fedd:eeff%wlan0]> get  /GPIO/20/value
+	1
+
+This shows that the GPIO 20 is High or value is 1
+
+Example of setting information of the GPIO pins on the Pi via __SMCP__:
+
+	$ smcpctl coap://[fe80::aabb:ccff:fedd:eeff%wlan0]
+	Listening on port 61616.
+	coap://[fe80::aabb:ccff:fedd:eeff%wlan0]> post  /GPIO/20/value/1
+	1
+
+In order to get the status of all GPIO Pins:
+	
+	$ smcpctl coap://[fe80::aabb:ccff:fedd:eeff%wlan0]
+	Listening on port 61616.
+	coap://[fe80::aabb:ccff:fedd:eeff%wlan0]> get /GPIO/*
+
+This will return the __JSON__ format of the complete GPIO pins status
+
+

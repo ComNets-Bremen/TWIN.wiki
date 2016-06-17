@@ -9,3 +9,11 @@
     * License: __MIT License__
 
     * __PyPi Package for Python-3__
+
+3. __tmux__: [tmux GitHubRepo](https://github.com/tmux/tmux)
+
+4. __Patch for WebIOPi Raspberry Pi -2__ : [PatchWebioPi](https://github.com/doublebind/raspi)
+
+5. __SMCP command-line tool for CoAP__: [SMCP](https://github.com/darconeous/smcp)
+
+6. __inotify-tools__: [inotify-tools Wiki](https://github.com/rvoicilas/inotify-tools/wiki)

@@ -15,12 +15,11 @@ We use out-of-the-box __NOOBS__ which has the following configuration:
 	ID=raspbian
 	ID_LIKE=debian
 
-We prefer `debian_version` to be higher than __7.8__
+We prefer `debian_version` to be __7.10__ for the USB WLAN Adapters to function in Ad-Hoc mode
 
 	$sudo su
 	# apt-get update
 	# apt-get upgrade
-	# apt-get dist-upgrade
 
 ### Network Setup
 

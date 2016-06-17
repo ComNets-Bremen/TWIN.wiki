@@ -19,13 +19,24 @@ purpose that concern Firmware Management, Power Management for Sensor Nodes.
 
 ## Wireless 802.11 WLAN USB Adapter
 
-We are not using the widely used [Edimax EW-7811UN](http://www.edimax.com/edimax/merchandise/merchandise_detail/data/edimax/global/wireless_adapters_n150/ew-7811un/) since it has been observed that __Edimax USB Adaptors__ are *incompatible* to work in __Ad-Hoc Mode__ hence are __not recommended__ to be used for __TWIN__
+We are using 2 USB Adapters:
 
-Source: [Ad-Hoc Incompatibility with Edimax Adapters](http://stackoverflow.com/questions/34157743/raspberry-pi-and-edimax-7811un-incompatibility-in-ad-hoc-mode)
+1. __LogiLink WL0145A v1.0__
+
+2. __Edimax EW-7811UN__
+
+The [Edimax EW-7811UN](http://www.edimax.com/edimax/merchandise/merchandise_detail/data/edimax/global/wireless_adapters_n150/ew-7811un/) are widely used USB Adapters within the Raspberry Pi community. Before the __Debian-Version: 7.10__ these adapters were incompatible to work in Ad-Hoc mode of operation. But the latest __Debian Wheezy : 7.10__ firmware makes them compatible to work in Ad-Hoc mode again
+
+A simple way to check the driver of your USB Adapter is using the following command on your Raspberry Pi's terminal:
+	
+	$ lsusb | grep -i "edimax"
+	Bus 001 Device 004: ID 7392:7811 Edimax Technology Co., Ltd EW-7811Un 802.11n Wireless Adapter [Realtek RTL8188CUS]
+
 
 [[images/Edimax.jpg]]
 
-Our Choice for WLAN USB Adapters are [LogiLink WL0145A v1.0](http://logilink.de/Suche/WL0145A) since they are capable to be used in __Ad-Hoc Mode__ with the Raspberry-Pis. In general it is recommended to use USB Adapters that have the __RALINK RT5370 Driver__ in them.
+
+The [LogiLink WL0145A v1.0](http://logilink.de/Suche/WL0145A) is capable to be used in Ad-Hoc Mode with the Raspberry-Pis with older __Debian Version: 7.9__. In general it is recommended to use USB Adapters that have the __RALINK RT5370 Driver__ in them.
 
 A simple way to check the driver of your USB Adapter is using the following command on your Raspberry Pi's terminal:
 

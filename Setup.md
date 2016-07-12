@@ -34,8 +34,9 @@ Note you must be __root__ to perform below mentioned configurations. Use `sudo s
 
 1. firstly backup the original `/etc/network/interfaces` and then perform changes to the original file
 
-     cp /etc/network/interfaces /etc/network/interfaces.backup
-     nano /etc/network/interfaces
+        cp /etc/network/interfaces /etc/network/interfaces.backup
+        
+        nano /etc/network/interfaces
 
 2. it is recommended to keep `dhcp` running on the `eth0` for any off-air Firmware or System upgrades and use `wlan0` for Ad-Hoc
 	
@@ -105,7 +106,8 @@ We can rename our Pi and use this name with `ping6` instead of the `fe80::` addr
 
 1. on your Pi (as root):
 
-	nano /etc/hosts
+		nano /etc/hosts
+		
 the file will show the following content:
 
 	```

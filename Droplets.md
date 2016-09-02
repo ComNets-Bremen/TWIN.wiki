@@ -17,3 +17,9 @@ in Fountain Coding Schemes.
 A complete overview of the Packet over the Back-Channel is as follows:
 
 [[images/Packet.jpg]]
+
+## LT-Droplet
+
+Each Luby-Tranform encoded Data has the following structure based on the [LT-Code API](https://github.com/anrosent/LT-code):
+
+[[images/droplet.jpg]]

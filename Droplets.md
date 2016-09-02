@@ -16,4 +16,4 @@ in Fountain Coding Schemes.
 
 A complete overview of the Packet over the Back-Channel is as follows:
 
-[[images/Packet.pdf]]
+[[images/Packet.jpg]]

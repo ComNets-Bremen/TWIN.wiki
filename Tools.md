@@ -10,37 +10,42 @@
 
 5. Inotify-Tools
 
+
 ## SSH
+
 __SSH(Secure Shell)__ is used for remote login into the TWINs. By default [__OpenSSH__](www.openssh.com) will be available on the Raspberry Pis.
 
 In order to create a *Headless-SSH* entry (without entering password everytime on Login) on your Laptop follow [this Documentation](https://www.raspberrypi.org/documentation/remote-access/ssh/passwordless.md)
 
 Once the key is generated everytime a new TWIN is setup and ready to be deployed the following command will give the user *headless login*
 
-	ssh-copy-id pi@IPv6LLaddr%wlan0
+	ssh-copy-id pi@IPv6:LL:addr%wlan0
 
 You will need to give the password once again, but upon next login, you wont require it.
 
 SSH can also be used to to trigger commands without loging into the Pi individually
 
-	ssh -6 pi@fe80::aabb:ccff:fedd:eeff%wlan0 "python myScript.py"
+	ssh -l pi fe80::IPv6:LL:NODE%wlan0 'python myScript.py'
 
 The output of `myScript.py` will also be printed on the terminal unless the user presses <kbd>CTRL</kbd>+<kbd>C</kbd>
 
 __Note__: the `%wlan0` should always be used with the __IPv6__ address since without the interface the address will not be detected.
 
+
 ### SCP (Secure Copy)
+
 __SCP__ is used to transfer files over the Ad-Hoc network to individual Pis. SCP is a part of [__OpenSSH__](www.openssh.com
 ) and no additional installations are required.
 
 In order to a file to a Pi the following command can be used:
 
-	scp myFile pi@[fe80::aabb:ccff:fedd:eeff%wlan0]: /path/to/folder/on/pi
+	scp myFile pi@[fe80::IPv6:LL:Addr%wlan0]: /path/to/folder/on/pi
 
 The above mentioned path, and the IPv6 address in `[]` are essential for transfering files with LL addresses
 
 
 ## TMUX
+
 [__TMUX__](https://tmux.github.io/) is a powerful tool to attach and detach important processes or scripts running on the TWIN. Log files are maintained on the TWIN if there have been some failures but if the user wants to check the functioning of a script which is running in detached or background mode than this tool provides a wide range of utility.
 
 To install __tmux__ on Raspberry Pis:
@@ -61,15 +66,21 @@ If `myScript.py` is a script which keeps running for a long time and if it needs
 
 		$ tmux attach -t nameOFSession
 
-* once attached you can observe your process, in order to come out of the session use the following keys: <kbd>CTRL</kbd>+<kbd>B</kbd>+<kbd>Z</kbd>
+* once attached you can observe your process, in order to come out of the session use the following keys: <kbd>CTRL</kbd>+<kbd>B</kbd>+<kbd>D</kbd>
 
 * in order to remove the session
 
 		$ tmux kill-session -t nameOfSession
 
-In order to have more automated TWIN nodes it is suggested to use create a new session for a __bash__ script and place it in the `rc.local` file of the Pi. This automatically triggers the session on bootup.
+In order to have more automated TWIN nodes it is suggested to use create a new session for a __bash__ script and place it in the `crontab` file of the Pi. This automatically triggers the session on bootup. 
+
+We use `tmux sessions` to trigger the `TWIN` code, activate the Parsing of incoming files, and uploading the respective data on __Z1__. The code can be found [Here](#)
+
 
 ## WebIOPi
+
+## NOTE: Not working on Current configuration of Jessie
+
 The initial prototype of the TWIN used static IPv4 Addresses and __HTTP__ based webpage to control GPIO pins. These pins were controlled using [__WebIOPi__](http://webiopi.trouch.com/).
 
 The following steps sets up the WebIOPi on the Pi:
@@ -120,10 +131,9 @@ This will return the __JSON__ format of the complete GPIO pins status
 ## Inotify-Tools
 [__Inotify-Tools__](https://github.com/rvoicilas/inotify-tools/wiki) is a tool used for monitoring changes in the filesystem. It is used on the TWIN particularly upload a file on to the __Zolertia-Z1__ when a new __.ihex(Intel HEX) file__ is placed inside a specified folder. We use this tool within a __bash__ script which furthermore triggers the __Z1-BootStrapLoader__ to upload the code on the sensor node. 
 
-The script is as follow:
+The Code Snippet is as follow:
 
-	# /bin/sh
-	# set working directory to /contiki-2.7/tools/z1/
+	# /bin/bash
 
 	burnProgram() {
 		echo "++++ Erasing the Mote"
@@ -136,16 +146,17 @@ The script is as follow:
 		echo "MOTE Ready!"
 	}
 
+	inotifywait -m -r -e create --format '%f' /this/dir/ | while read NEWFILE
 
-	while :
 	do
-		inotifywait -e create /home/pi/contiki-2.7/tools/z1/
-		echo "Burning the ihex file on Z1...."
 		burnProgram
-
 	done
 
-	exit 0
+
+The complete Code can be Found [Here](#)
+
+
+	
 
 
 

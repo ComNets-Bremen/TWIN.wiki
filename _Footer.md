@@ -1,1 +1,1 @@
-This is a footer
+__Communication Networks Group, Universität Bremen__

@@ -11,6 +11,6 @@
 
 * [__Configuration of Nodes__](https://github.com/ComNets-Bremen/TWIN/wiki/Node Configuration)
 
-* [__Utilities__](https://github.com/ComNets-Bremen/TWIN/wiki/Tools)
+* [__Utilities__](https://github.com/ComNets-Bremen/TWIN/wiki/Utilities)
 
 * [__References__](https://github.com/ComNets-Bremen/TWIN/wiki/References)

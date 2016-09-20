@@ -2,4 +2,5 @@
 * [__TWIN Nodes__](https://github.com/ComNets-Bremen/TWIN/wiki/TWIN Nodes)
 
      - [Node Setup](https://github.com/ComNets-Bremen/TWIN/wiki/Setup)
-     - [Packages on TWIN Nodes](https://github.com/ComNets-Bremen/TWIN/wiki/Packages)
+     - [Packages](https://github.com/ComNets-Bremen/TWIN/wiki/Packages)
+     - [File Structure](https://github.com/ComNets-Bremen/TWIN/wiki/Structure)

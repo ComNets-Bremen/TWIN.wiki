@@ -19,7 +19,7 @@ It can be made using :
 	tar cvf Data.tar config.ini file1.ihex file2.ihex
 
 
-A typical `config.ini` file looks like this:
+A typical `config.ini` file looks like this and can be created using a standard Text Editor:
 
 	[node1]
 	file = file1.ihex

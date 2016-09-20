@@ -8,3 +8,5 @@
 * [__Sprinkler Protocol__](https://github.com/ComNets-Bremen/TWIN/wiki/Sprinkler)
 
       - [Packets over Backchannel](https://github.com/ComNets-Bremen/TWIN/wiki/Droplets)
+
+* [__Configuration of Nodes__](https://github.com/ComNets-Bremen/TWIN/wiki/Node Configuration)

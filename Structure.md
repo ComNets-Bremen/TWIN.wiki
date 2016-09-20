@@ -7,15 +7,15 @@ The Working Directory is `/home/pi/`
 ```		.
 	├── bin
 	│   ├── configuration.py
-	│   ├── createSession
+	│   ├── createSession.sh
 	│   └── scheduleSend.py
 	├── bsl
-	│   ├── bslChecker
+	│   ├── bslChecker.sh
 	│   ├── leds.ihex
 	│   ├── rplBR.ihex
 	│   └── z1-bsl-nopic
 	├── incoming
-	│   ├── checker
+	│   ├── incomingChecker.sh
 	│   ├── incomingData0.tar
 	│   ├── incomingData1.tar
 	│   ├── incomingData2.tar
@@ -53,7 +53,7 @@ are generated with __Jessie__.
 
 		├── bin
 	    	├── configuration.py
-	    	├── createSession
+	    	├── createSession.sh
 	    	└── scheduleSend.py
 	 
 
@@ -63,7 +63,7 @@ The `bin/` folder contains:
 * `configuration.py` : for checking the Incoming `.tar` file, parsing the `config.ini` file,
 		 and extracting the dedicated `.ihex` file from the `.tar` to the `bsl/` folder. It also parses for a time parameter in the `config.ini` for triggering the Scheduling job for `scheduleSend.py`
 
-* `createSession`: is a bash executable script which gets triggered at reboot of the Pi. This
+* `createSession.sh`: is a bash executable script which gets triggered at reboot of the Pi. This
 		file starts a __TMUX Session__ and triggers the respective scripts in detached mode.
 
 * `scheduleSend.py`: is a Python script which takes care of sending data back to the respective 	Fountain using Python modules like __Paramiko__, __SCP__, and __Schedule__.
@@ -72,7 +72,7 @@ The `bin/` folder contains:
 ----
 
 		├── bsl
-	    	├── bslChecker
+	    	├── bslChecker.sh
 	    	├── new.ihex  # some ihex received
 	    	├── newer_1.ihex # some new file received
 	    	└── z1-bsl-nopic
@@ -87,13 +87,13 @@ The `bsl/` folder stands for __BootStrapLoader__, uses the `z1-bsl-nopic` from [
 ----
 
 	    ├── incoming   
-			├── checker
+			├── incomingChecker.sh
 			├── incomingData0.tar
 
 
 The `incoming/` folder consists of:
 
-* `checker`: is a bash executable script similar to `bslChecker`. It also uses __inotify-tools__ to check for incoming new `.tar` files. If new file is dectected, it triggers the `bin/configuration.py` script.
+* `checker`: is a bash executable script similar to `bslChecker.sh`. It also uses __inotify-tools__ to check for incoming new `.tar` files. If new file is detected, it triggers the `bin/configuration.py` script.
 
 * `incomingData0.tar`: is a Dummy File, since the main code requires a check for a file. This can be created using:
 
@@ -129,7 +129,7 @@ Remotely a user can parse the details of any of the above mentioned logs files u
 The `outgoing/` folder consists of any important data being logged from the __Z1__. It will
 be named according to the name of the __TWIN node__. For instance, a __TWIN Node__ named *Francium* would have `francium_batt.log`.
 
-* `nodeName_batt.log` and the Whole `outgoing/` folder will be sent to the Neighboring Fountain, from the script `scheduleSend.py`, Creating a timely back chain for data retrieval.
+* `nodeName_batt.log` and the Whole `outgoing/` folder will be sent to the Neighbouring Fountain, from the script `scheduleSend.py`, Creating a timely back chain for data retrieval.
 
 	
 		TWIN NODE:1 		scp @ specified time         TWIN NODE:2 scp @ specified time

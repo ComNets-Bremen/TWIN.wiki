@@ -1,25 +1,31 @@
-## Quick Setup
-
-### Firmware for Raspberry Pi-2
+## Operating-System for Raspberry Pis
 
 We are using [__Raspbian Jessie 8.0__](https://www.raspberrypi.org/blog/raspbian-jessie-is-here/)
 
 __Note__ : It is *highly recommended* to use a fresh install for __Jessie__ on SD-Cards. If you perform `dist-upgrade` from __Wheezy__ to __Jessie__, there will be a lot of *problems* in terms of
 missing packages or misbehaviour on Pis!
-		
-		cat /etc/os-release
 
-		PRETTY_NAME="Raspbian GNU/Linux 8 (jessie)"
-		NAME="Raspbian GNU/Linux"
-		VERSION_ID="8"
-		VERSION="8 (jessie)"
-		ID=raspbian
-		ID_LIKE=debian
-		HOME_URL="http://www.raspbian.org/"
-		SUPPORT_URL="http://www.raspbian.org/RaspbianForums"
-		BUG_REPORT_URL="http://www.raspbian.org/RaspbianBugs"
+Raspbian Jessie can be from [downloaded here](https://www.raspberrypi.org/downloads/raspbian/). Micro SD cards with __8GB__ or more is necessary. Follow [this tutorial](https://www.raspberrypi.org/documentation/installation/installing-images/README.md) to write an Image onto the micro SD Card.
 
-### Network Setup
+### Setting Up the Pi
+
+1. The initial boot will into the GUI Desktop, in order to change that open the terminal <kbd>CTRL</kbd>+<kbd>ALT</kbd>+<kbd>T</kbd>
+
+2. Configure the Pi using `sudo raspi-config`
+
+3. If not done previously, choose __Expand Filesystem__
+
+4. Choose __Boot Options__ and select __B1 Console__ option to boot into the console every with a password entry
+
+5. In the __Wait for Network at Boot__, select __NO__
+
+6. In __Advanced Options__, change the name of the Pi to user preference
+
+7. Enable __SSH__ in the __Advanced Options__
+
+8. Finally exit the configuration and reboot the Pi
+
+## Backchannel Setup
 
 __TWIN nodes__ are independent from the *Infrastructure mode*. They do not require any Router nor an IPv4 Address.
 
@@ -30,8 +36,8 @@ derived from the __WLAN Hardware Address: 10:aa:bb:cc:dd:ee__
 
 
 
-## Setup Steps
-Note you must be __root__ to perform below mentioned configurations. Use `sudo su` and proceed.
+### Setup Steps
+Note you must be superuser to perform below mentioned configurations. Use `sudo su` and proceed.
 
 1. Firstly backup the original `/etc/network/interfaces` and then perform changes to the original file
 
@@ -109,72 +115,16 @@ __ESSID__ and __Channel__ number. This can done at Boot time
 
 	<kbd>CTRL</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd> and <kbd>CTRL</kbd>+<kbd>X</kbd>
 
-7. finally reboot your pi using the command `reboot`
+7. Accessing the Pi's connectivity using __mDNS__ can be done by editing the `/etc/nsswitch.conf`
 
+                nano /etc/nsswitch.conf
 
+                ## change the hosts file
 
-Once the Pi has been rebooted use another Pi or a Laptop which has been configured to the same Ad-Hoc Mode to check the Connectivity. Or you can login to the Pi
-and check the connectivity accordingly using the `ifconfig wlan0` command
+                hosts:    files mdns_minimal [NOTFOUND=return] dns mdns
+   
+    <kbd>CTRL</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd> and <kbd>CTRL</kbd>+<kbd>X</kbd>
+    
+    Now, the pi would be available via `ping6 -I wlan0 pi_name.local`
 
-	$ ifconfig wlan0
-	wlan0 Link encap:Ethernet  HWaddr 10:aa:bb:cc:dd:ee  <===== Your MAC Address
-          inet6 addr: fe80::11aa:bbff:fecc:ddee/64 Scope:Link  <==== Your Link-Layer Address is up
-          UP BROADCAST RUNNING MULTICAST  MTU:1500  Metric:1
-
-
-__Note__: If you use another Ad-Hoc device, remember that your Device's (Pi/Laptop) `wlan0` should also have the same `essid` and `channel` values with a similar configuration of IPv6 as mentioned above. 
-
-You can check the Network Connectivity using `ping6`
-
-	ping6 -I wlan0 fe80::11aa:bbff:fecc:ddee
-
-you should be able to ping your Pi without an IPv4 Address nor any __DHCP__ Configuration!
-
-__Note__: Mentioning the interface using `-I wlan0` is important.
-
-### Reaching Pis Using Names
-
-IPv6 Link-Local Addresses are long and tedious to remember, hence reaching your Pi with an appropriate name would make things easier!
-
-We can rename our Pi and use this name with `ping6` instead of the `fe80::` address
-
-1. on your Pi (as __root__):
-
-		nano /etc/hosts
-		
-	the file will show the following content:
-
-		127.0.0.1       localhost
-		::1             localhost ip6-localhost ip6-loopback
-		fe00::0         ip6-localnet
-		ff00::0         ip6-mcastprefix
-		ff02::1         ip6-allnodes
-		ff02::2         ip6-allrouters
-
-		127.0.1.1      	raspberrypi
-	
-	change the name at next to the address `127.0.1.1` to something you want the Pi to be called. Be Creative! For instance:
-
-	`127.0.1.1		millenialfalcon`
-
-	<kbd>CTRL</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd> and <kbd>CTRL</kbd>+<kbd>X</kbd>
-
-2. use the same name to change the content of the file at `/etc/hostname`:
-
-	
-		echo 'millenialfalcon' > /etc/hostname
-
-		cat /etc/hostname # should give you the changed name
-		
-		millenialfalcon
-
-3. commit the changes using the following:
-
-		/etc/init.d/hostname.sh
-
-4. You can access your Pi using the mDNS suite called __Avahi-Daemon__ which uses the `.local` suffix to identify nodes using the mDNS Query. (available on __Jessie__ by default)
-
-
-5. finally reboot your Pi and you should be reachable to it via the name you have given along with `ping6` : 
-
-		ping6 -I wlan0 millenialfalcon.local
+8. finally reboot your pi using the command `reboot`

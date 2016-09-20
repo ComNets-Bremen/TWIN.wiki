@@ -4,3 +4,7 @@
      - [Node Setup](https://github.com/ComNets-Bremen/TWIN/wiki/Setup)
      - [Packages](https://github.com/ComNets-Bremen/TWIN/wiki/Packages)
      - [File Structure](https://github.com/ComNets-Bremen/TWIN/wiki/Structure)
+
+* [__Sprinkler Protocol__](https://github.com/ComNets-Bremen/TWIN/wiki/Sprinkler)
+
+      - [Packets over Backchannel](https://github.com/ComNets-Bremen/TWIN/wiki/Droplets)

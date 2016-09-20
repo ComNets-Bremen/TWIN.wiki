@@ -124,7 +124,7 @@ __ESSID__ and __Channel__ number. This can done at Boot time
                 hosts:    files mdns_minimal [NOTFOUND=return] dns mdns
    
     <kbd>CTRL</kbd>+<kbd>O</kbd>, <kbd>Enter</kbd> and <kbd>CTRL</kbd>+<kbd>X</kbd>
-    
-    Now, the pi would be available via `ping6 -I wlan0 pi_name.local`
 
 8. finally reboot your pi using the command `reboot`
+
+Now, the pi would be available via `ping6 -I wlan0 pi_name.local`. You can reach the Pi via another TWIN Node or a computer on the same channel and ESSID.

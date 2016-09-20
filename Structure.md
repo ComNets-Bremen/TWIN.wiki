@@ -160,3 +160,14 @@ For remote access to this file, User can do the following:
 	ssh -l pi fe80::IPLL:Node2%wlan0 'cat routeTable.json | python -m json.tool'
 
 which will render the `.json` in a clear, readable format.
+
+
+## Session Creation on Pi Boot 
+
+Create a `crontab` with the `@reboot` tag for the `bin/createSession.sh`
+
+    crontab -e
+
+    ## Inside the crontab file
+
+    @reboot /home/pi/bin/createSession.sh

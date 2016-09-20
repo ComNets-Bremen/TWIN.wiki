@@ -11,7 +11,7 @@ On each of the Raspberry Pis install the following:
 
 	* `figlet` is optional
 
-2. Pip Modules:
+2. __Python pip Modules__:
 
 		sudo pip3 install paramiko scp cryptography schedule lt-code
 

@@ -1,10 +1,14 @@
 ## Contact Us for Queries
 
-__TWIN node__ is a current ongoing project at the [Sustainable Communication Networks](http://comnets.uni-bremen.de/start/) at the __Universität Bremen, Germany__
+__TWIN__ is a current ongoing project at the [Communication Networks](http://comnets.uni-bremen.de/start/) at the __Universität Bremen, Germany__
 
-Contact Us at cn.dev@comnets.uni-bremen.de
+Contact Us at: cn.dev@comnets.uni-bremen.de
 
-### Queries Regarding TWIN
+## Sprinkler Protocol for Data-Dissemination over Backchannel
+
+Developed by [Shantanoo Desai](https://github.com/shantanoo-desai) as a part of __M.Sc. Thesis__
+
+## Queries Regarding TWIN
 
 * __Jens Dede__ (jd@comnets.uni-bremen.de)
 
@@ -13,4 +17,5 @@ Contact Us at cn.dev@comnets.uni-bremen.de
 * __Shantanoo Desai__ (sd@comnets.uni-bremen.de)
 
 ***
+
 Other Projects from __ComNets Bremen__ at [Our GitHub Page](http://comnets-bremen.github.io/)

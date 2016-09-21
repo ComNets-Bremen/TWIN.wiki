@@ -40,7 +40,7 @@ Currently we are using [Raspberry Pi-2 Model B](https://www.raspberrypi.org/prod
 
 ## Wireless 802.11 WLAN USB Adapter
 
-We are using 2 USB Adapters:
+We are using USB Adapters:
 
 * __LogiLink WL0145A v2.0__
 
@@ -54,6 +54,11 @@ A simple way to check the driver of your USB Adapter is using the following comm
 
 [[images/logilink.jpg]]
 
+### Incompatible USB WLAN Adaptors
+
+* ~~Edimax EW-7811UN~~
+
+* ~~LogiLink WL0145A Version 1~~
 
 ## Power Supply
 
@@ -86,6 +91,7 @@ We have designed an Isolation Board for control the Power Supply to the above me
 A detailed schematic of the Isolation Board Functionality is provided in the Figure below:
 
 [[images/isolationBoard1.jpg]]
+
 
 # TWIN Node
 

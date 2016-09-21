@@ -70,8 +70,9 @@ __SLAAC__. To enable __SLAAC__ on the `wlan0` interface do the following:
 
 		# Generate stable private IPv6 Address
 		## Change from private to slaac
-
 		slaac slaac
+        # No DHCP on wlan0
+        denyinterfaces wlan0
 
 	<kbd>CTRL</kbd>+<kbd>O</kbd>+ <kbd>Enter</kbd> and <kbd>CTRL</kbd>+<kbd>X</kbd>
 

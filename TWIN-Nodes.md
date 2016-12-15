@@ -4,7 +4,7 @@ Each TWIN Node comprises of the following:
 
 2. __USB 802.11 WLAN Adaptor__
 
-3. __Isolation Board__
+3. __Isolation (USB-Switch) Board__
 
 4. __Sensor Node__
 
@@ -17,8 +17,6 @@ Currently we are using [Raspberry Pi-2 Model B](https://www.raspberrypi.org/prod
 * Decoding OTA Firmware update
 
 * Propagating the Firmware to other TWIN Nodes
-
-* Keeping the Backchannel less occupied as possible
 
 * Uploading the Firmware to the Sensor Node
 
@@ -40,11 +38,9 @@ Currently we are using [Raspberry Pi-2 Model B](https://www.raspberrypi.org/prod
 
 ## Wireless 802.11 WLAN USB Adapter
 
-We are using USB Adapters:
-
 * __LogiLink WL0145A v2.0__
 
-The [LogiLink WL0145A v2.0](http://logilink.de/Suche/WL0145A) is capable to be used in Ad-Hoc Mode with the Raspberry-Pis with older __Debian Version: 7.9__ and also with __Raspbian Jessie 8.0__. In general it is recommended to use USB Adaptors that have the __RALINK RT5370 Driver__ in them.
+Only [LogiLink WL0145A v2.0](http://logilink.de/Suche/WL0145A) is capable to be used in Ad-Hoc Mode with the Raspberry-Pis with __Raspbian Jessie Lite 8.0__. In general it is recommended to use USB Adaptors that have the __RALINK RT5370 Driver__ in them.
 
 A simple way to check the driver of your USB Adapter is using the following command on your Raspberry Pi's terminal:
 
@@ -54,11 +50,11 @@ A simple way to check the driver of your USB Adapter is using the following comm
 
 [[images/logilink.jpg]]
 
-### Incompatible USB WLAN Adaptors
+### Incompatible USB WLAN Adaptors for Ad-Hoc Operations
 
-* ~~Edimax EW-7811UN~~
+* __Edimax EW-7811UN__
 
-* ~~LogiLink WL0145A Version 1~~
+* __LogiLink WL0145A Version 1__
 
 ## Power Supply
 
@@ -92,11 +88,13 @@ A detailed schematic of the Isolation Board Functionality is provided in the Fig
 
 [[images/isolationBoard1.jpg]]
 
+__NOTE__: Modifications of the USB-Switch are currently ongoing
+
 
 # TWIN Node
 
 Here is how the complete __TWIN node__ looks like:
 
-[[images/finalSetup.jpg]]
+[[images/twinNode.jpg]]
 
-(The Isolation Board will be controlled using __GPIO Pins__)
+(The USB-Switch will be controlled using __GPIO Pins__)

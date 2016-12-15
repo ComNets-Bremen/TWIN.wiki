@@ -1,6 +1,6 @@
 ## Files and Directories Structure on Each TWIN Node
 
-The below mentioned Tree structure is/should be present on each __TWIN Node__.
+The below mentioned Tree structure is present on each __TWIN Node__ once the `bootstrap.sh` is run
 
 The Working Directory is `/home/pi/`
 
@@ -11,14 +11,12 @@ The Working Directory is `/home/pi/`
 	│   └── scheduleSend.py
 	├── bsl
 	│   ├── bslChecker.sh
-	│   ├── leds.ihex
-	│   ├── rplBR.ihex
 	│   └── z1-bsl-nopic
 	├── incoming
 	│   ├── incomingChecker.sh
-	│   ├── incomingData0.tar
-	│   ├── incomingData1.tar
-	│   ├── incomingData2.tar
+	│   ├── incomingData0.tar   
+	│   
+	│   
 	│      
 	├── logFiles
 	│   ├── bsl.log
@@ -28,9 +26,9 @@ The Working Directory is `/home/pi/`
 	│   ├── session.log
 	│   └── TWIN.log
 	├── outgoing
-	│   └── nodeName_batt.log
+	│   
 	├── routeTable.json
-	├── TWIN                 ### TWIN Python Module
+	├── TWIN
 	│   ├── bucket.py
 	│   ├── fountain.py
 	│   ├── global_variables.py
@@ -41,14 +39,6 @@ The Working Directory is `/home/pi/`
 	│   └── trickle.py
 	├── TWIN.py
 ```
-
-In order to be consistent, we have removed all redudant Folder from `/home/pi/` which
-are generated with __Jessie__.
-
-* Make the useful directories
-
-		mkdir bin bsl incoming logFiles outgoing
-
 ----
 
 		├── bin
@@ -67,7 +57,6 @@ The `bin/` folder contains:
 		file starts a __TMUX Session__ and triggers the respective scripts in detached mode.
 
 * `scheduleSend.py`: is a Python script which takes care of sending data back to the respective 	Fountain using Python modules like __Paramiko__, __SCP__, and __Schedule__.
-
 
 ----
 
@@ -95,11 +84,9 @@ The `incoming/` folder consists of:
 
 * `checker`: is a bash executable script similar to `bslChecker.sh`. It also uses __inotify-tools__ to check for incoming new `.tar` files. If new file is detected, it triggers the `bin/configuration.py` script.
 
-* `incomingData0.tar`: is a Dummy File, since the main code requires a check for a file. This can be created using:
-
-		touch incoming/incomingData0.tar
+* `incomingData0.tar`: is a Dummy File, since the main code requires a check for a file in the target folder.
 	
-	The `incomingDataX.tar` is an automatic template generated from the `TWIN` module.
+* the `incomingDataX.tar` is an automatic template generated from the `TWIN` module.
 
 
 ----
@@ -129,17 +116,6 @@ Remotely a user can parse the details of any of the above mentioned logs files u
 The `outgoing/` folder consists of any important data being logged from the __Z1__. It will
 be named according to the name of the __TWIN node__. For instance, a __TWIN Node__ named *Francium* would have `francium_batt.log`.
 
-* `nodeName_batt.log` and the Whole `outgoing/` folder will be sent to the Neighbouring Fountain, from the script `scheduleSend.py`, Creating a timely back chain for data retrieval.
-
-	
-		TWIN NODE:1 		scp @ specified time         TWIN NODE:2 scp @ specified time
-		((francium))	 =============================> ((uranium))  ==============>
-			|- outgoing/                                     |- outgoing/
-				|- francium_batt.log                             |- francium_batt.log
-				                                                 |- uranium_batt.log
-
-
-
 ----
 
 `routeTable.json`
@@ -154,20 +130,3 @@ this file will be automatically generated from the `TWIN` module. This file will
 			....
 		]
 	}
-
-For remote access to this file, User can do the following:
-
-	ssh -l pi fe80::IPLL:Node2%wlan0 'cat routeTable.json | python -m json.tool'
-
-which will render the `.json` in a clear, readable format.
-
-
-## Session Creation on Pi Boot 
-
-Create a `crontab` with the `@reboot` tag for the `bin/createSession.sh`
-
-    crontab -e
-
-    ## Inside the crontab file
-
-    @reboot /home/pi/bin/createSession.sh

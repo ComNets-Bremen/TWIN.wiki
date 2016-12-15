@@ -51,6 +51,3 @@ A typical `config.ini` file looks like this and can be created using a standard 
 	..
 
 `file1.ihex` and/or `file2.ihex` can be generated using any of the Standard Operating Systems like __Contiki-OS__ or __RIOT-OS__ et.al.
-
-
-

@@ -9,8 +9,6 @@
 
       - [Packets over Backchannel](https://github.com/ComNets-Bremen/TWIN/wiki/Droplets)
 
-* [__Configuration of Nodes__](https://github.com/ComNets-Bremen/TWIN/wiki/Node Configuration)
-
-* [__Utilities__](https://github.com/ComNets-Bremen/TWIN/wiki/Utilities)
+* [__OTA TWIN Node Configuration__](https://github.com/ComNets-Bremen/TWIN/wiki/OTA-Node-Configuration)
 
 * [__References__](https://github.com/ComNets-Bremen/TWIN/wiki/References)

@@ -10,11 +10,12 @@ Developed by [Shantanoo Desai](https://github.com/shantanoo-desai) as a part of 
 
 ## Queries Regarding TWIN
 
+* __Shantanoo Desai__ (sd@comnets.uni-bremen.de)
+
 * __Jens Dede__ (jd@comnets.uni-bremen.de)
 
 * __Idrees Zaman__ (iz@comnets.uni-bremen.de)
 
-* __Shantanoo Desai__ (sd@comnets.uni-bremen.de)
 
 ***
 

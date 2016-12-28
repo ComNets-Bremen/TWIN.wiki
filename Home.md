@@ -1,6 +1,6 @@
 # TWIN: A Flexible Testbed for Wireless Sensor Networks
 
-!(TWIN Node Logo)(https://raw.githubusercontent.com/ComNets-Bremen/TWIN/master/img/twinnode_final.png)
+![TWIN Node Logo](https://raw.githubusercontent.com/ComNets-Bremen/TWIN/master/img/twinnode_final.png)
 
 Welcome to the __TWIN Node__ Testbed Wiki Page.
 

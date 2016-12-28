@@ -1,8 +1,16 @@
 # TWIN: A Flexible Testbed for Wireless Sensor Networks
 
-Welcome to the __TWIN__ Testbed Wiki Page.
+!(TWIN Node Logo)(https://raw.githubusercontent.com/ComNets-Bremen/TWIN/master/img/twinnode_final.png)
 
-Unlike other well-known Testbeds for Wireless Sensor Networks (WSNs), __TWIN__ provides a cable-free *Backchannel*, i.e. instead of using *Active USB-cables*, the back channel here is __IEEE 802.11 WLAN__
+Welcome to the __TWIN Node__ Testbed Wiki Page.
+
+Unlike other well-known Testbeds for Wireless Sensor Networks (WSNs), __TWIN__ provides a cable-free *Backchannel*, i.e. instead of using *Active USB-cables*, the back channel here is __IEEE 802.11 WLAN__. Each node in the testbed is known as __TWIN Node__ which comprises of the following:
+
+* __Raspberry Pi 2 Model B__
+
+* __USB Isolation Board__
+
+* __Sensor Node__
 
 ## Features
 

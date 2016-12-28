@@ -1,5 +1,7 @@
 ## Contact Us for Queries
 
+![TWIN Node Logo](https://raw.githubusercontent.com/ComNets-Bremen/TWIN/master/img/twinnode_final.png)
+
 __TWIN__ is a current ongoing project at the [Communication Networks](http://comnets.uni-bremen.de/start/) at the __Universität Bremen, Germany__
 
 Contact Us at: cn.dev@comnets.uni-bremen.de

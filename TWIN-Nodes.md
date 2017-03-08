@@ -52,9 +52,8 @@ A simple way to check the driver of your USB Adapter is using the following comm
 
 ### Incompatible USB WLAN Adaptors for Ad-Hoc Operations
 
-* __Edimax EW-7811UN__
+* __Edimax EW-7811UN__ or any WLAN dongle with `8192cu` driver module on it.
 
-* __LogiLink WL0145A Version 1__
 
 ## Power Supply
 

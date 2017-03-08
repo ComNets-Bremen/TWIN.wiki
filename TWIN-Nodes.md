@@ -38,15 +38,20 @@ Currently we are using [Raspberry Pi-2 Model B](https://www.raspberrypi.org/prod
 
 ## Wireless 802.11 WLAN USB Adapter
 
-* __LogiLink WL0145A v2.0__
+* __LogiLink WL0145A v1.0/v2.0__
 
-Only [LogiLink WL0145A v2.0](http://logilink.de/Suche/WL0145A) is capable to be used in Ad-Hoc Mode with the Raspberry-Pis with __Raspbian Jessie Lite 8.0__. In general it is recommended to use USB Adaptors that have the __RALINK RT5370 Driver__ in them.
+Only [LogiLink WL0145A v1.0/v2.0](http://logilink.de/Suche/WL0145A) is capable to be used in Ad-Hoc Mode with the Raspberry-Pis with __Raspbian Jessie Lite 8.0__. In general it is recommended to use USB Adaptors that have the __RALINK RT5370 Driver__ or __Ralink R8188EU Driver__ in them.
 
 A simple way to check the driver of your USB Adapter is using the following command on your Raspberry Pi's terminal:
 
 	~$ lsusb | grep -i "ralink"
 	Bus 001 Device 004: ID 148f:5370 Ralink Technology, Corp. RT5370 Wireless Adapter
 
+to check the driver module:
+
+	~$ lsmod | grep "cfg80211"
+
+which should give you `r8188eu` or `rt2x00lib`
 
 [[images/logilink.jpg]]
 
